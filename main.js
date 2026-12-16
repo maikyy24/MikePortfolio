@@ -1,73 +1,51 @@
 // mikeanthony.work
 
-const loader = document.getElementById("preloader");
+const header = document.querySelector(".site-header");
+const menuBtn = document.getElementById("menu-btn");
+const navLinks = document.getElementById("nav-links");
 
-// ---------- Theme (dark / light), remembered per visitor ----------
-function applyTheme(light) {
-  document.body.classList.toggle("light-mode", light);
-  document.querySelectorAll(".needtobeinvert").forEach((el) => {
-    el.classList.toggle("invertapplied", light);
-  });
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", light ? "#ece7e1" : "#11111b");
-}
-
-function visualmode() {
-  const light = !document.body.classList.contains("light-mode");
-  applyTheme(light);
-  try {
-    localStorage.setItem("theme", light ? "light" : "dark");
-  } catch (e) {}
-}
-
-try {
-  if (localStorage.getItem("theme") === "light") applyTheme(true);
-} catch (e) {}
-
-// ---------- Preloader ----------
-window.addEventListener("load", () => {
-  if (loader) loader.style.display = "none";
-});
-
-// ---------- Mobile menu ----------
-function setMenu(open) {
-  document.body.classList.toggle("stopscrolling", open);
-  document.getElementById("mobiletogglemenu").classList.toggle("show-toggle-menu", open);
-  document.getElementById("burger-bar1").classList.toggle("hamburger-animation1", open);
-  document.getElementById("burger-bar2").classList.toggle("hamburger-animation2", open);
-  document.getElementById("burger-bar3").classList.toggle("hamburger-animation3", open);
-  document.getElementById("hamburger-button").setAttribute("aria-expanded", String(open));
-}
-
-function hamburgerMenu() {
-  setMenu(!document.getElementById("mobiletogglemenu").classList.contains("show-toggle-menu"));
-}
-
-function hidemenubyli() {
-  setMenu(false);
-}
-
-// ---------- Active nav tab + back-to-top button ----------
-const sections = document.querySelectorAll("section");
-const navLi = document.querySelectorAll(".navbar .navbar-tabs .navbar-tabs-ul li");
-const mobileNavLi = document.querySelectorAll(".mobiletogglemenu .mobile-navbar-tabs-ul li");
-const backToTop = document.getElementById("backtotopbutton");
-
+// Header gets a backdrop once you scroll past the top
 function onScroll() {
-  let current = "";
-  sections.forEach((section) => {
-    if (window.scrollY >= section.offsetTop - 200) current = section.getAttribute("id");
-  });
-  navLi.forEach((li) => li.classList.toggle("activeThistab", li.classList.contains(current)));
-  mobileNavLi.forEach((li) =>
-    li.classList.toggle("activeThismobiletab", li.classList.contains(current))
-  );
-  if (backToTop) backToTop.style.display = window.scrollY > 400 ? "block" : "none";
+  header.classList.toggle("scrolled", window.scrollY > 8);
 }
-
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-function scrolltoTopfunction() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+// Mobile menu
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "Close" : "Menu";
+}
+
+menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+navLinks.addEventListener("click", (e) => {
+  if (e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".nav")) setMenu(false);
+});
+
+// Highlight the nav link for the section in view
+const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const sections = links
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) =>
+          a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + entry.target.id))
+        );
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  sections.forEach((s) => observer.observe(s));
 }
