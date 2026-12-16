@@ -1,1 +1,73 @@
-var audio=document.getElementById("audioPlayer"),loader=document.getElementById("preloader");function settingtoggle(){document.getElementById("setting-container").classList.toggle("settingactivate"),document.getElementById("visualmodetogglebuttoncontainer").classList.toggle("visualmodeshow"),document.getElementById("soundtogglebuttoncontainer").classList.toggle("soundmodeshow")}function playpause(){!1==document.getElementById("switchforsound").checked?audio.pause():audio.play()}function visualmode(){document.body.classList.toggle("light-mode"),document.querySelectorAll(".needtobeinvert").forEach(function(e){e.classList.toggle("invertapplied")})}window.addEventListener("load",function(){loader.style.display="none",document.querySelector(".hey").classList.add("popup")});let emptyArea=document.getElementById("emptyarea"),mobileTogglemenu=document.getElementById("mobiletogglemenu");function hamburgerMenu(){document.body.classList.toggle("stopscrolling"),document.getElementById("mobiletogglemenu").classList.toggle("show-toggle-menu"),document.getElementById("burger-bar1").classList.toggle("hamburger-animation1"),document.getElementById("burger-bar2").classList.toggle("hamburger-animation2"),document.getElementById("burger-bar3").classList.toggle("hamburger-animation3")}function hidemenubyli(){document.body.classList.toggle("stopscrolling"),document.getElementById("mobiletogglemenu").classList.remove("show-toggle-menu"),document.getElementById("burger-bar1").classList.remove("hamburger-animation1"),document.getElementById("burger-bar2").classList.remove("hamburger-animation2"),document.getElementById("burger-bar3").classList.remove("hamburger-animation3")}const sections=document.querySelectorAll("section"),navLi=document.querySelectorAll(".navbar .navbar-tabs .navbar-tabs-ul li"),mobilenavLi=document.querySelectorAll(".mobiletogglemenu .mobile-navbar-tabs-ul li");window.addEventListener("scroll",()=>{let e="";sections.forEach(t=>{let o=t.offsetTop;t.clientHeight,pageYOffset>=o-200&&(e=t.getAttribute("id"))}),mobilenavLi.forEach(t=>{t.classList.remove("activeThismobiletab"),t.classList.contains(e)&&t.classList.add("activeThismobiletab")}),navLi.forEach(t=>{t.classList.remove("activeThistab"),t.classList.contains(e)&&t.classList.add("activeThistab")})}),console.log("%c Designed and Developed by Vinod Jangid ","background-image: linear-gradient(90deg,#8000ff,#6bc5f8); color: white;font-weight:900;font-size:1rem; padding:20px;");let mybutton=document.getElementById("backtotopbutton");function scrollFunction(){document.body.scrollTop>400||document.documentElement.scrollTop>400?mybutton.style.display="block":mybutton.style.display="none"}function scrolltoTopfunction(){document.body.scrollTop=0,document.documentElement.scrollTop=0}window.onscroll=function(){scrollFunction()},document.addEventListener("contextmenu",function(e){"IMG"===e.target.nodeName&&e.preventDefault()},!1);let Pupils=document.getElementsByClassName("footer-pupil"),pupilsArr=Array.from(Pupils),pupilStartPoint=-10,pupilRangeX=20,pupilRangeY=15,mouseXStartPoint=0,mouseXEndPoint=window.innerWidth,currentXPosition=0,fracXValue=0,mouseYEndPoint=window.innerHeight,currentYPosition=0,fracYValue=0,mouseXRange=mouseXEndPoint-mouseXStartPoint;const mouseMove=e=>{fracXValue=(currentXPosition=e.clientX-mouseXStartPoint)/mouseXRange,fracYValue=(currentYPosition=e.clientY)/mouseYEndPoint;let t=pupilStartPoint+fracXValue*pupilRangeX,o=pupilStartPoint+fracYValue*pupilRangeY;pupilsArr.forEach(e=>{e.style.transform=`translate(${t}px, ${o}px)`})},windowResize=e=>{mouseXEndPoint=window.innerWidth,mouseYEndPoint=window.innerHeight,mouseXRange=mouseXEndPoint-mouseXStartPoint};window.addEventListener("mousemove",mouseMove),window.addEventListener("resize",windowResize);
+// mikeanthony.work
+
+const loader = document.getElementById("preloader");
+
+// ---------- Theme (dark / light), remembered per visitor ----------
+function applyTheme(light) {
+  document.body.classList.toggle("light-mode", light);
+  document.querySelectorAll(".needtobeinvert").forEach((el) => {
+    el.classList.toggle("invertapplied", light);
+  });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", light ? "#ece7e1" : "#11111b");
+}
+
+function visualmode() {
+  const light = !document.body.classList.contains("light-mode");
+  applyTheme(light);
+  try {
+    localStorage.setItem("theme", light ? "light" : "dark");
+  } catch (e) {}
+}
+
+try {
+  if (localStorage.getItem("theme") === "light") applyTheme(true);
+} catch (e) {}
+
+// ---------- Preloader ----------
+window.addEventListener("load", () => {
+  if (loader) loader.style.display = "none";
+});
+
+// ---------- Mobile menu ----------
+function setMenu(open) {
+  document.body.classList.toggle("stopscrolling", open);
+  document.getElementById("mobiletogglemenu").classList.toggle("show-toggle-menu", open);
+  document.getElementById("burger-bar1").classList.toggle("hamburger-animation1", open);
+  document.getElementById("burger-bar2").classList.toggle("hamburger-animation2", open);
+  document.getElementById("burger-bar3").classList.toggle("hamburger-animation3", open);
+  document.getElementById("hamburger-button").setAttribute("aria-expanded", String(open));
+}
+
+function hamburgerMenu() {
+  setMenu(!document.getElementById("mobiletogglemenu").classList.contains("show-toggle-menu"));
+}
+
+function hidemenubyli() {
+  setMenu(false);
+}
+
+// ---------- Active nav tab + back-to-top button ----------
+const sections = document.querySelectorAll("section");
+const navLi = document.querySelectorAll(".navbar .navbar-tabs .navbar-tabs-ul li");
+const mobileNavLi = document.querySelectorAll(".mobiletogglemenu .mobile-navbar-tabs-ul li");
+const backToTop = document.getElementById("backtotopbutton");
+
+function onScroll() {
+  let current = "";
+  sections.forEach((section) => {
+    if (window.scrollY >= section.offsetTop - 200) current = section.getAttribute("id");
+  });
+  navLi.forEach((li) => li.classList.toggle("activeThistab", li.classList.contains(current)));
+  mobileNavLi.forEach((li) =>
+    li.classList.toggle("activeThismobiletab", li.classList.contains(current))
+  );
+  if (backToTop) backToTop.style.display = window.scrollY > 400 ? "block" : "none";
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+function scrolltoTopfunction() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
