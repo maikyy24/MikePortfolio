@@ -2018,3 +2018,135 @@ footer {
         margin-top: 100px;  
     }
 }
+/* ---------- Brand / nav avatar (top left) ---------- */
+.brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: var(--color-white);
+    padding: 6px 16px 6px 6px;
+    border-radius: 999px;
+    transition: background-color .3s ease
+}
+
+.brand:hover,
+.brand:focus-visible {
+    background-color: rgba(255, 255, 255, .04)
+}
+
+.brand:focus-visible {
+    outline: 2px solid var(--color-light-blue);
+    outline-offset: 2px
+}
+
+.brand-avatar {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 2px;
+    background: conic-gradient(from 210deg, var(--color-light-blue), var(--color-light-purple), var(--color-light-blue));
+    box-shadow: 0 6px 18px rgba(107, 197, 248, .15);
+    transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s ease
+}
+
+.brand-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #2a2c3d, #15161f);
+    border: 2px solid var(--color-dark-mode)
+}
+
+.brand:hover .brand-avatar,
+.brand:focus-visible .brand-avatar {
+    transform: rotate(-8deg) scale(1.06);
+    box-shadow: 0 8px 26px rgba(207, 89, 230, .35)
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: nowrap
+}
+
+.brand-name {
+    font-family: fira code, monospace;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+    color: var(--color-white)
+}
+
+.brand-sub {
+    position: relative;
+    display: block;
+    font-size: 1.15rem;
+    letter-spacing: .04em;
+    color: var(--color-white)
+}
+
+.brand-role,
+.brand-hey {
+    display: block;
+    transition: opacity .3s ease, transform .3s ease
+}
+
+.brand-role {
+    opacity: .55
+}
+
+.brand-hey {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transform: translateY(6px);
+    color: var(--color-light-blue)
+}
+
+.brand:hover .brand-role,
+.brand:focus-visible .brand-role {
+    opacity: 0;
+    transform: translateY(-6px)
+}
+
+.brand:hover .brand-hey,
+.brand:focus-visible .brand-hey {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+@media screen and (max-width:1150px) {
+    .brand-sub {
+        display: none
+    }
+}
+
+@media screen and (max-width:500px) {
+    .brand {
+        gap: 10px;
+        padding: 4px 12px 4px 4px
+    }
+
+    .brand-avatar {
+        width: 46px;
+        height: 46px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .brand-avatar,
+    .brand-role,
+    .brand-hey {
+        transition: none
+    }
+}
