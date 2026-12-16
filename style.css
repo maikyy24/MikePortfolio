@@ -892,3 +892,261 @@ h1 {
 .about-photo img {
     height: auto
 }
+
+/* ---------------- icon sprite + stack tools ---------------- */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden
+}
+
+.glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: currentColor;
+    color: #c9cedb;
+    transition: color .25s ease, transform .25s ease
+}
+
+.glyph-mask {
+    display: inline-block;
+    width: auto;
+    height: 14px;
+    aspect-ratio: var(--r);
+    background: currentColor;
+    -webkit-mask: var(--m) center / contain no-repeat;
+    mask: var(--m) center / contain no-repeat
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
+    font-size: .95rem;
+    color: var(--text);
+    transition: border-color .25s ease, background-color .25s ease
+}
+
+.tools li:hover {
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+    background-color: color-mix(in srgb, var(--brand) 7%, transparent)
+}
+
+.tools li:hover .glyph {
+    color: var(--brand);
+    transform: scale(1.08)
+}
+
+.stack dd {
+    font-size: var(--step-0)
+}
+
+.stack > div {
+    align-items: center
+}
+
+.about-copy .text-link {
+    justify-self: start
+}
+
+/* ---------------- life page ---------------- */
+.page-hero {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: clamp(64px, 11vh, 120px) var(--gutter) 0;
+    box-sizing: content-box
+}
+
+.page-hero h1 {
+    max-width: 14ch
+}
+
+.page-hero .lede {
+    max-width: 52ch
+}
+
+.interests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(32px, 5vw, 64px)
+}
+
+.interest {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 18px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line-soft)
+}
+
+.interest-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(120% 120% at 0% 0%, rgba(164, 180, 255, .16), transparent 60%),
+        var(--panel);
+    transition: transform .4s cubic-bezier(.34, 1.4, .64, 1)
+}
+
+.interest:hover .interest-icon {
+    transform: rotate(-6deg)
+}
+
+.interest-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.interest h3 {
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.3
+}
+
+.interest p {
+    margin-top: 6px;
+    color: var(--muted);
+    max-width: 44ch
+}
+
+.places {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px
+}
+
+.place {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--panel)
+}
+
+.place.wide {
+    grid-column: span 2
+}
+
+.place img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1)
+}
+
+.place.wide img {
+    aspect-ratio: auto
+}
+
+.place:hover img {
+    transform: scale(1.03)
+}
+
+.place figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 18px 16px;
+    background: linear-gradient(180deg, transparent, rgba(5, 7, 12, .85));
+    display: grid;
+    gap: 2px
+}
+
+.place figcaption strong {
+    font-weight: 600;
+    font-size: .95rem
+}
+
+.place figcaption span {
+    font-size: var(--step--1);
+    color: #b9bfcd
+}
+
+@media (max-width: 900px) {
+    .interests {
+        grid-template-columns: 1fr
+    }
+
+    .places {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .place.wide {
+        grid-column: span 2
+    }
+}
+
+@media (max-width: 560px) {
+    .places {
+        grid-template-columns: 1fr
+    }
+
+    .place.wide {
+        grid-column: auto
+    }
+}
+
+.nav-links a[aria-current="page"] {
+    color: var(--text);
+    background: rgba(255, 255, 255, .05)
+}
+
+.glyph-splunk {
+    width: 44px;
+    height: 14px
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap
+}
+
+.tools li:has(.sr) {
+    padding-right: 14px;
+    gap: 0
+}
+
+.glyph-mask[style*="448/68"] {
+    height: 13px
+}
+
+.place.wide img {
+    aspect-ratio: 16 / 10;
+    object-position: center 38%
+}
+
+@media (max-width: 560px) {
+    .place.wide img {
+        aspect-ratio: 4 / 5
+    }
+}
