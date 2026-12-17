@@ -121,11 +121,49 @@
     <section class="section" id="places" aria-labelledby="places-title">
       <div class="section-head">
         <h2 id="places-title">Places</h2>
-        <p>A few spots I&rsquo;ve been.</p>
+        <p>Mountains, lakes and a couple of cities.</p>
       </div>
       <div class="places">
-        <figure class="place wide">
-          <img src="src/webp/mike-about.webp" alt="Mike on a bench on the hillside above the Golden Gate Bridge" loading="lazy" width="800" height="1420" />
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Alpine lake">
+            <img src="src/webp/life/alpine-lake.webp" alt="Mike with arms wide in front of a green alpine lake under snowy cliffs" loading="lazy" width="900" height="1200" />
+          </button>
+          <figcaption><strong>Alpine lake</strong><span>Snow still on the ridge</span></figcaption>
+        </figure>
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Los Angeles">
+            <img src="src/webp/life/los-angeles.webp" alt="Mike on a hillside street with the downtown Los Angeles skyline behind him" loading="lazy" width="900" height="1200" />
+          </button>
+          <figcaption><strong>Los Angeles</strong><span>Downtown from the hills</span></figcaption>
+        </figure>
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Lake overlook">
+            <img src="src/webp/life/lake-overlook.webp" alt="Mike sitting on a granite boulder above a forest lake under a wide streaked sky" loading="lazy" width="900" height="1200" />
+          </button>
+          <figcaption><strong>Lake overlook</strong><span>Somewhere above the treeline</span></figcaption>
+        </figure>
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Waterfall hike">
+            <img src="src/webp/life/waterfall.webp" alt="Mike and a companion standing at the base of a tall cascading waterfall" loading="lazy" width="900" height="1601" />
+          </button>
+          <figcaption><strong>Waterfall hike</strong><span>Worth every switchback</span></figcaption>
+        </figure>
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Truck-bed camping">
+            <img src="src/webp/life/truck-camping.webp" alt="A blue pickup with a tent set up in the truck bed, parked on a gravel road in the mountains" loading="lazy" width="900" height="1151" />
+          </button>
+          <figcaption><strong>Truck-bed camping</strong><span>Weekend off the grid</span></figcaption>
+        </figure>
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Creek break">
+            <img src="src/webp/life/creek.webp" alt="Mike sitting on a log over a rushing mountain creek with tall pines behind" loading="lazy" width="900" height="1200" />
+          </button>
+          <figcaption><strong>Creek break</strong><span>Cooling off after the hike</span></figcaption>
+        </figure>
+        <figure class="place">
+          <button type="button" class="place-open" aria-label="Open photo: Golden Gate Bridge">
+            <img src="src/webp/mike-about.webp" alt="Mike on a bench on the hillside above the Golden Gate Bridge" loading="lazy" width="800" height="1420" />
+          </button>
           <figcaption><strong>Golden Gate Bridge</strong><span>San Francisco, California</span></figcaption>
         </figure>
       </div>
@@ -148,6 +186,31 @@
     <a href="#top">Back to top</a>
   </footer>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <form method="dialog"><button class="lightbox-close" aria-label="Close photo">Close</button></form>
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-cap"></p>
+  </dialog>
+
   <script src="main.js"></script>
+  <script>
+    (function () {
+      const box = document.getElementById("lightbox");
+      if (!box || !box.showModal) return;
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-cap");
+      document.querySelectorAll(".place-open").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const src = btn.querySelector("img");
+          const fig = btn.closest("figure");
+          img.src = src.currentSrc || src.src;
+          img.alt = src.alt;
+          cap.textContent = fig.querySelector("strong").textContent + ". " + fig.querySelector("figcaption span").textContent;
+          box.showModal();
+        });
+      });
+      box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    })();
+  </script>
 </body>
 </html>
